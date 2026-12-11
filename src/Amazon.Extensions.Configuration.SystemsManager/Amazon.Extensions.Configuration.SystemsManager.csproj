@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <!-- Included netstandard2.0 support for a .NET Framework use-case, see: https://github.com/aws/aws-dotnet-extensions-configuration/pull/150 -->
-    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
+    <TargetFrameworks>netstandard2.0;net8.0;net10.0;net11.0</TargetFrameworks>
     <AssemblyName>Amazon.Extensions.Configuration.SystemsManager</AssemblyName>
     <RootNamespace>Amazon.Extensions.Configuration.SystemsManager</RootNamespace>
     <OutputType>Library</OutputType>
@@ -29,7 +29,7 @@
     <Version>7.1.1</Version>
   </PropertyGroup>
   
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net8.0'">
+  <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
     <IsTrimmable>true</IsTrimmable>
   </PropertyGroup>
 
@@ -48,12 +48,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AWSSDK.AppConfigData" Version="4.0.2.18" />
-    <PackageReference Include="AWSSDK.Extensions.NETCore.Setup" Version="4.0.3.25" />
-    <PackageReference Include="AWSSDK.SimpleSystemsManagement" Version="4.0.7.3" />
+    <PackageReference Include="AWSSDK.AppConfigData" Version="4.1.0.5" />
+    <PackageReference Include="AWSSDK.Extensions.NETCore.Setup" Version="4.1.0.6" />
+    <PackageReference Include="AWSSDK.SimpleSystemsManagement" Version="4.1.2.3" />
     <PackageReference Include="Microsoft.Extensions.Configuration" Version="2.0.*" />
-    <PackageReference Include="System.Text.Json" Condition=" '$(TargetFramework)' == 'netstandard2.0' " Version="8.0.5" />
-    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0" PrivateAssets="All" />
+    <PackageReference Include="System.Text.Json" Condition=" '$(TargetFramework)' == 'netstandard2.0' " Version="8.0.6" />
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101" PrivateAssets="All" />
   </ItemGroup>
 
   <ItemGroup>
