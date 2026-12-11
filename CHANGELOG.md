@@ -1,3 +1,10 @@
+## Release 2026-12-11
+
+### Amazon.Extensions.Configuration.SystemsManager (7.2.0)
+* Updated the AWS SDK for .NET dependencies to version 4.1
+* Added the net10.0 and net11.0 target frameworks
+* Updated dependencies to address known vulnerabilities
+
 ## Release 2026-08-12
 
 ### Amazon.Extensions.Configuration.SystemsManager (7.1.1)
